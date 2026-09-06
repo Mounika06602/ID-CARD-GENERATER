@@ -1,0 +1,85 @@
+{
+  "template": {
+    "box_x_ratio": 0.0586,
+    "box_y_ratio": 0.3266,
+    "box_width_ratio": 0.3069,
+    "box_height_ratio": 0.3097
+  },
+  "portrait": {
+    "target_face_width_ratio": 0.35,
+    "target_y_in_box_ratio": 0.38
+  },
+  "text": {
+    "font_path": "arial.ttf",
+    "name_font_size": 60,
+    "role_font_size": 42,
+    "text_color": [
+      13,
+      31,
+      80
+    ],
+    "name_baseline_y": 1065,
+    "role_baseline_y": 1145,
+    "details_font_size": 28,
+    "details_start_y": 1020,
+    "details_spacing_y": 45,
+    "details_label_offset": -30,
+    "details_value_offset": 30,
+    "company_name": "",
+    "tagline": "",
+    "company_font_size": 50,
+    "tagline_font_size": 24,
+    "company_x": 100,
+    "company_y": 120,
+    "tagline_x": 100,
+    "tagline_y": 180,
+    "name_x": 60,
+    "role_x": 60,
+    "member_id_value_x": 210,
+    "member_id_baseline_y": 1252
+  },
+  "quality": {
+    "min_face_width": 50,
+    "cascade_scale_factor": 1.1,
+    "cascade_min_neighbors": 5,
+    "cascade_min_size": [
+      30,
+      30
+    ]
+  },
+  "enhancement": {
+    "unsharp_radius": 1,
+    "unsharp_percent": 0,
+    "unsharp_threshold": 3,
+    "brightness": 1.10,
+    "contrast": 1.0,
+    "color": 1.0
+  },
+  "output": {
+    "jpeg_quality": 100,
+    "subsampling": 0
+  },
+  "ai": {
+    "rembg_model": "u2netp"
+  },
+  "validation": {
+    "min_resolution": 300,
+    "min_blur_score": 50,
+    "min_brightness": 40,
+    "max_brightness": 240,
+    "min_contrast": 20
+  },
+  "llm": {
+    "ollama_url": "http://localhost:11434/api/chat",
+    "model": "qwen2.5vl:3b",
+    "image_max_dim": 512,
+    "image_quality": 85,
+    "face_width_ratio_min": 0.25,
+    "face_width_ratio_max": 0.55,
+    "face_y_ratio_min": 0.2,
+    "face_y_ratio_max": 0.5
+  },
+  "overlay": {
+    "rounded_corner_radius": 45
+  }
+}
