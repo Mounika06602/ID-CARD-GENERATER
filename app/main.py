@@ -24,9 +24,17 @@ app.add_middleware(
 os.makedirs("output", exist_ok=True)
 app.mount("/output", StaticFiles(directory="output"), name="output")
 
+# Serve template assets for client-side live draft preview
+if os.path.isdir("assets"):
+    app.mount("/assets", StaticFiles(directory="assets"), name="assets")
+
 # Include the API router
 app.include_router(api_router)
 logger.info("FastAPI application initialized and API routes loaded.")
+
+# Serve the web frontend at root if present
+if os.path.isdir("frontend"):
+    app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
 
 if __name__ == "__main__":
     import uvicorn

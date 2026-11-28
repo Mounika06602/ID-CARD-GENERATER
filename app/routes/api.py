@@ -16,6 +16,32 @@ OUTPUT_DIR = "output"
 os.makedirs(TEMP_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+
+@router.get("/api/health")
+def health_check():
+    """Lightweight health check for the frontend studio."""
+    return {"status": "ok"}
+
+
+@router.get("/api/cards")
+def list_generated_cards(limit: int = 24):
+    """List recently generated ID cards in the output directory."""
+    if not os.path.exists(OUTPUT_DIR):
+        return {"cards": []}
+
+    entries = []
+    for name in os.listdir(OUTPUT_DIR):
+        if name.lower().endswith((".jpg", ".jpeg", ".png")):
+            full_path = os.path.join(OUTPUT_DIR, name)
+            entries.append((os.path.getmtime(full_path), name))
+
+    entries.sort(key=lambda item: item[0], reverse=True)
+    cards = [
+        {"filename": name, "url": f"/output/{name}"}
+        for _, name in entries[:max(1, min(limit, 100))]
+    ]
+    return {"cards": cards}
+
 # Lock to prevent multiple heavy AI tasks from executing simultaneously 
 # and crashing the server due to OOM or race conditions.
 generate_lock = threading.Lock()

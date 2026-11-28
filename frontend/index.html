@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOW HR - ID Card Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="logo-area">
+        <span class="logo-badge">ID</span>
+        <div>
+          <h1>WOW HR ID Card Generator</h1>
+          <p class="subtitle">Upload a portrait to remove the background and generate an ID card</p>
+        </div>
+      </div>
+
+      <div id="server-status" class="status-badge offline">
+        <span class="dot"></span>
+        <span id="status-label">Checking server...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Upload & Form -->
+    <section class="card">
+      <h2>Employee Details</h2>
+      <p class="section-note">Fill in the details below and upload a clear front-facing photo.</p>
+
+      <form id="id-form">
+        <div class="form-group">
+          <label for="photo-input">Portrait Photo <span class="req">*</span></label>
+
+          <div id="dropzone" class="dropzone">
+            <input type="file" id="photo-input" name="photo" accept="image/*" hidden />
+
+            <div id="dropzone-placeholder" class="dropzone-placeholder">
+              <p class="drop-title">Click to choose a photo or drag &amp; drop here</p>
+              <p class="drop-hint">Supports JPG, PNG, WEBP</p>
+            </div>
+
+            <div id="file-preview" class="file-preview hidden">
+              <img id="thumb-img" src="" alt="Selected photo" />
+              <div class="file-info">
+                <p id="file-name" class="file-name"></p>
+                <p id="file-size" class="file-size"></p>
+                <button type="button" id="remove-photo-btn" class="btn-link danger">Remove photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="employee-name">Full Name <span class="req">*</span></label>
+          <input
+            type="text"
+            id="employee-name"
+            name="employee_name"
+            placeholder="e.g. Gayathri Sharma"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="employee-role">Role / Designation <span class="req">*</span></label>
+          <input
+            type="text"
+            id="employee-role"
+            name="role"
+            placeholder="e.g. Web Developer"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="employee-id">Member ID</label>
+            <button type="button" id="generate-id-btn" class="btn-link">Auto-generate</button>
+          </div>
+          <input
+            type="text"
+            id="employee-id"
+            name="employee_id"
+            placeholder="e.g. WH48575795"
+          />
+        </div>
+
+        <div id="error-box" class="error-box hidden"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            Generate ID Card
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            Reset
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Preview & Generated Result -->
+    <section class="card">
+      <div class="preview-header">
+        <div>
+          <h2 id="preview-title">Live Draft Preview</h2>
+          <p class="section-note" id="preview-subtitle">Updates as you type before generating</p>
+        </div>
+        <div class="view-tabs">
+          <button type="button" id="show-draft-btn" class="tab-btn active">Draft</button>
+          <button type="button" id="show-result-btn" class="tab-btn" disabled>Generated</button>
+        </div>
+      </div>
+
+      <div class="preview-wrapper">
+        <!-- Draft view overlaid on Template.jpg -->
+        <div id="draft-card" class="id-card-frame">
+          <img id="template-img" class="template-img" src="" alt="ID Card Template" />
+          <div class="draft-photo-slot">
+            <img id="draft-photo" class="hidden" src="" alt="Portrait preview" />
+            <span id="draft-photo-empty">Photo</span>
+          </div>
+          <div id="draft-name" class="draft-field draft-name">Employee Name</div>
+          <div id="draft-role" class="draft-field draft-role">Role / Designation</div>
+          <div id="draft-id" class="draft-field draft-id">WH0000000</div>
+        </div>
+
+        <!-- Final generated JPEG from backend -->
+        <div id="result-card" class="id-card-frame hidden">
+          <img id="generated-img" class="generated-img" src="" alt="Generated ID Card" />
+        </div>
+
+        <div id="loading-overlay" class="loading-overlay hidden">
+          <div class="spinner"></div>
+          <p>Processing portrait &amp; generating card...</p>
+        </div>
+      </div>
+
+      <div id="result-actions" class="result-actions hidden">
+        <button type="button" id="download-btn" class="btn btn-primary">Download JPG</button>
+        <a id="open-tab-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Open in New Tab</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Recently Generated Cards -->
+  <section class="container recent-section">
+    <div class="recent-header">
+      <h2>Recently Generated Cards</h2>
+      <button type="button" id="refresh-cards-btn" class="btn btn-secondary btn-small">Refresh</button>
+    </div>
+    <div id="recent-grid" class="recent-grid">
+      <p class="empty-msg">Loading saved cards...</p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
